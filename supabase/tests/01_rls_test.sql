@@ -25,6 +25,17 @@ exception
   when others then raise notice 'ok - %', what;
 end $$;
 
+-- Passes when the query returns no rows OR is refused outright.
+create or replace function pg_temp.sees_nothing(query text) returns boolean
+language plpgsql as $$
+declare n bigint;
+begin
+  execute format('select count(*) from (%s) q', query) into n;
+  return n = 0;
+exception when insufficient_privilege then
+  return true;
+end $$;
+
 -- A sample order, inserted as the server would (service role) ---------------
 set role service_role;
 insert into public.orders (
@@ -57,8 +68,8 @@ select pg_temp.expect(
 select pg_temp.expect(
   exists (select 1 from public.settings where key = 'palette'),
   'anon reads the palette setting');
-select pg_temp.expect((select count(*) from public.orders) = 0, 'anon sees no orders');
-select pg_temp.expect((select count(*) from public.order_items) = 0, 'anon sees no order items');
+select pg_temp.expect(pg_temp.sees_nothing('select 1 from public.orders'), 'anon sees no orders');
+select pg_temp.expect(pg_temp.sees_nothing('select 1 from public.order_items'), 'anon sees no order items');
 select pg_temp.expect_error(
   $q$insert into public.orders (customer_name, phone, address_line1, address_line2, pincode, city, state, slot, subtotal_paise, total_paise, consent_at)
      values ('Spam', '9876543210', 'x', 'y', '411045', 'Pune', 'Maharashtra', 'morning', 0, 0, now())$q$,
@@ -82,7 +93,7 @@ insert into auth.users (id) values
   ('00000000-0000-0000-0000-000000000002');
 set role authenticated;
 set request.jwt.claims = '{"sub":"00000000-0000-0000-0000-000000000002","app_metadata":{}}';
-select pg_temp.expect((select count(*) from public.orders) = 0, 'non-owner user sees no orders');
+select pg_temp.expect(pg_temp.sees_nothing('select 1 from public.orders'), 'non-owner user sees no orders');
 reset role;
 
 -- The owner ------------------------------------------------------------------

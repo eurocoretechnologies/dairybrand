@@ -16,6 +16,7 @@ Values in `[brackets]` on the site are placeholders until these are done.
 - [ ] SQL Editor: run `supabase/migrations/20261120000000_init.sql`
 - [ ] SQL Editor: run `supabase/migrations/20261122000000_place_order.sql`
 - [ ] SQL Editor: run `supabase/migrations/20261123000000_owner_dashboard.sql` (also turns on live order alerts)
+- [ ] SQL Editor: run `supabase/migrations/20261205000000_explicit_grants.sql` (lets the website read products; safe to run again)
 - [ ] SQL Editor: run `supabase/seed.sql` (sample content to edit)
 - [ ] Authentication → Sign In / Providers: turn **off** "Allow new users to sign up"
 - [ ] Authentication → URL Configuration: set Site URL to the production domain
@@ -83,7 +84,11 @@ Edit in Supabase → Table Editor unless noted.
 - [ ] Customer asks to delete their data (DPDP): tell the site team; it is removed in Supabase, not from the dashboard
 - [ ] Never set `DEMO_CONTENT=true` on Vercel (it is for local development only)
 
-## 7. Before launch
+## 7. Checking the setup
+
+- [ ] Open `https://DOMAIN/api/health`: every check should say `"ok": true`; any that doesn't says what to fix
+
+## 8. Before launch
 
 - [ ] Place a real test order on the live site and check the owner email arrives
 - [ ] Check the customer receipt email (give an email address in the test order)

@@ -47,3 +47,8 @@ jobs:
       - run: scripts/test-db.sh
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+      - name: Access rules with automatic API exposure turned off
+        run: scripts/test-db.sh
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+          STRICT_GRANTS: "1"
