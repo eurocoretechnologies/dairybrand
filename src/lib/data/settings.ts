@@ -5,6 +5,7 @@ import { createPublicClient } from "@/lib/supabase/public";
 import { resolvePaletteKey, type PaletteKey } from "@/theme/palettes";
 import type { Json } from "@/types/database";
 import { CACHE_TAGS, PUBLIC_REVALIDATE_SECONDS } from "./cache-tags";
+import { imageUrl } from "./images";
 import { DEMO_SETTINGS, isDemoContentEnabled } from "./demo-content";
 
 export type PublicSettings = {
@@ -15,6 +16,8 @@ export type PublicSettings = {
   batch: { number: string | null; churnedOn: string | null };
   contact: { phone: string | null; email: string | null; address: string | null };
   fssaiLicence: string | null;
+  /** Hero photo URL from the `hero_image` setting, or null for the default photo. */
+  heroImage: string | null;
 };
 
 function asString(value: Json | undefined): string | null {
@@ -48,6 +51,7 @@ export function toPublicSettings(
       address: asString(contact.address),
     },
     fssaiLicence: asString(byKey.get("fssai_licence")),
+    heroImage: imageUrl(asString(byKey.get("hero_image"))),
   };
 }
 

@@ -34,7 +34,7 @@ const serverSchema = z.object({
   DEFAULT_PALETTE: z.enum(PALETTE_KEYS).optional(),
   /** Resend API key. Without it, order emails are skipped and logged. */
   RESEND_API_KEY: z.string().min(1).optional(),
-  /** Sender, e.g. "Ksheera <orders@ksheera.in>". Domain must be verified in Resend. */
+  /** Sender, e.g. "Kisna <orders@yourdomain.in>". Domain must be verified in Resend. */
   EMAIL_FROM: z.string().min(3).optional(),
   /** Secret mixed into hashed client IPs for rate limiting. */
   IP_HASH_SALT: z.string().min(16).optional(),

@@ -12,6 +12,7 @@ import {
   PlayIcon,
 } from "@/components/icons";
 import { Hindi } from "@/components/ui";
+import { BRAND } from "@/content/site";
 import type { Banner } from "@/lib/data/types";
 
 const INTERVAL_MS = 5500;
@@ -67,7 +68,7 @@ function BannerArt({ banner }: { banner: Banner }) {
     return (
       <div className="flex w-full items-end justify-center gap-[2%]">
         <ProductArt kind="milk" className="w-[28%]" />
-        <ProductArt kind="milk" className="w-[36%]" label="Ksheera" />
+        <ProductArt kind="milk" className="w-[36%]" label={BRAND.name} />
         <ProductArt kind="milk" className="w-[28%]" />
       </div>
     );
@@ -75,7 +76,7 @@ function BannerArt({ banner }: { banner: Banner }) {
   return (
     <div className="flex w-full items-end justify-center gap-[4%]">
       <ProductArt kind="ghee" onDark className="w-[24%]" />
-      <ProductArt kind="ghee" onDark className="w-[36%]" label="Ksheera" />
+      <ProductArt kind="ghee" onDark className="w-[36%]" label={BRAND.name} />
       <ProductArt kind="ghee-light" onDark className="w-[22%]" />
     </div>
   );

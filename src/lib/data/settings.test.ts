@@ -25,15 +25,14 @@ describe("toPublicSettings", () => {
       batch: { number: "014", churnedOn: "2026-11-18" },
       contact: { phone: "+91 98000 00000", email: "hi@example.com", address: null },
       fssaiLicence: "12345678901234",
+      heroImage: null,
     });
   });
 
   it("uses the env fallback, then the default, when the palette is missing or unknown", () => {
     expect(toPublicSettings([], "kesar-pista").palette).toBe("kesar-pista");
-    expect(toPublicSettings([], undefined).palette).toBe("peacock-brass");
-    expect(toPublicSettings([{ key: "palette", value: "neon" }], undefined).palette).toBe(
-      "peacock-brass",
-    );
+    expect(toPublicSettings([], undefined).palette).toBe("kisna");
+    expect(toPublicSettings([{ key: "palette", value: "neon" }], undefined).palette).toBe("kisna");
   });
 
   it("treats blank and wrongly typed values as missing", () => {

@@ -25,12 +25,12 @@ const tiroDeva = Tiro_Devanagari_Hindi({
 });
 
 const description =
-  "Hand-churned bilona ghee, fresh A2 milk, paneer and dahi from free-grazing Gir cows. Order online and we confirm on WhatsApp.";
+  "Pure buffalo ghee and fresh milk products from Kisna: 100% pure, farm fresh, no preservatives. Order online and we confirm on WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicEnv.NEXT_PUBLIC_SITE_URL),
   title: {
-    default: `${BRAND.name} — A2 Gir cow ghee and fresh dairy`,
+    default: `${BRAND.name} — pure ghee and milk products`,
     template: `%s · ${BRAND.name}`,
   },
   description,

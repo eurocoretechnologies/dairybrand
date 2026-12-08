@@ -2,6 +2,7 @@ import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { WhatsAppIcon } from "@/components/icons";
 import { buttonStyles } from "@/components/ui";
+import { LogoImage } from "./site-header";
 import { BRAND, CATEGORIES, POLICIES } from "@/content/site";
 import type { PublicSettings } from "@/lib/data/settings";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -20,6 +21,9 @@ export async function SiteFooter({ settings }: { settings: PublicSettings }) {
       <div className="mx-auto max-w-[1240px] px-4 pt-16 pb-8 sm:px-10 sm:pt-24">
         <div className="flex flex-wrap justify-between gap-12">
           <div className="max-w-md flex-[1_1_22rem]">
+            <div className="mb-8 inline-flex rounded-[20px] bg-ground p-4">
+              <LogoImage className="w-[150px]" />
+            </div>
             <p className="font-display text-[clamp(2rem,3.4vw,2.75rem)] leading-tight">
               Hear when the next batch is churned.
             </p>

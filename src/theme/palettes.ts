@@ -8,6 +8,7 @@
  */
 
 export const PALETTE_KEYS = [
+  "kisna",
   "peacock-brass",
   "pasture-ghee",
   "indigo-saffron",
@@ -18,7 +19,7 @@ export const PALETTE_KEYS = [
 
 export type PaletteKey = (typeof PALETTE_KEYS)[number];
 
-export const DEFAULT_PALETTE: PaletteKey = "peacock-brass";
+export const DEFAULT_PALETTE: PaletteKey = "kisna";
 
 export type PaletteColors = {
   /** Brand colour: dark sections, primary buttons, headings. */
@@ -50,6 +51,23 @@ export type Palette = {
 };
 
 export const PALETTES: Record<PaletteKey, Palette> = {
+  /** From the Kisna logo: royal blue lettering, teal, and the gold leaf and drop. */
+  kisna: {
+    key: "kisna",
+    name: "Kisna",
+    colors: {
+      primary: "#17468F",
+      onPrimary: "#FBF9F4",
+      accent: "#D6A63C",
+      onAccent: "#10264D",
+      ground: "#FBF9F4",
+      surface: "#EBF2F5",
+      metal: "#B0852A",
+      ink: "#132340",
+      muted: "#4C5B73",
+      line: "#D3DEE6",
+    },
+  },
   "peacock-brass": {
     key: "peacock-brass",
     name: "Peacock & Brass",

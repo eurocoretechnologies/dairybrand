@@ -7,18 +7,31 @@
 import type { ProductCategory } from "@/types/database";
 
 export const BRAND = {
-  name: "Ksheera",
-  nameHi: "क्षीर",
-  monogram: "क्षी",
-  tagline: "A2 Gir cow dairy",
+  name: "Kisna",
+  nameHi: "किसना",
+  monogram: "कि",
+  tagline: "Milk & milk products",
+  taglineHi: "मिल्क & मिल्क प्रॉडक्ट्स",
   legalName: "[Legal business name]",
-  foundedYear: "[Year]",
+  foundedYear: "2024",
+  /** The brand values from the logo. */
+  values: [
+    { hindi: "शुद्धता", english: "Purity" },
+    { hindi: "गुणवत्ता", english: "Quality" },
+    { hindi: "विश्वास", english: "Trust" },
+  ],
+  logo: {
+    /** Name and mark with the Hindi tagline (no "Est." line). Transparent PNG. */
+    compact: { src: "/images/kisna-logo-compact.png", width: 600, height: 484 },
+    /** The full logo, including "Est. 2024". Transparent PNG. */
+    full: { src: "/images/kisna-logo.png", width: 850, height: 753 },
+  },
 };
 
 export const NAV_LINKS = [
   { href: "/#shop", label: "Shop" },
-  { href: "/#process", label: "How it's made" },
-  { href: "/#story", label: "Our gaushala" },
+  { href: "/#promise", label: "Our promise" },
+  { href: "/#story", label: "Our story" },
   { href: "/#reviews", label: "Reviews" },
   { href: "/#faq", label: "FAQ" },
 ] as const;
@@ -31,55 +44,60 @@ export const CATEGORIES: { key: ProductCategory; label: string; hindi: string }[
   { key: "makhan", label: "Makhan", hindi: "मक्खन" },
 ];
 
+/**
+ * Claims here match the product label (100% pure, farm fresh, no
+ * preservatives) and the logo (purity, quality, trust). Add anything else
+ * (breed, method, packaging) only once the client confirms it.
+ */
 export const HERO = {
-  eyebrow: "A2 Gir cow · Bilona method",
-  titleLines: ["Slow-churned.", "Never rushed."],
-  body: "Ghee, milk and fresh dairy from free-grazing Gir cows — curd set overnight in clay, churned by hand, and slow-heated over a wood fire. The way it was always done.",
-  trustPoints: ["Small batches", "Glass jars, no plastic", "No preservatives"],
+  eyebrow: "Milk & milk products · Est. 2024",
+  titleLines: ["Pure ghee.", "Honest dairy."],
+  body: "Pure buffalo ghee and fresh dairy from Kisna — farm fresh, with nothing added. Order online and we confirm every order personally on WhatsApp.",
+  trustPoints: ["100% pure", "Farm fresh", "No preservatives"],
+  /** Default hero photo. Override with the `hero_image` setting. */
+  image: {
+    src: "/images/buffalo-ghee-hero.webp",
+    alt: "A jar of Kisna pure buffalo ghee on a wooden board, with a brass bowl of ghee beside it",
+    width: 1086,
+    height: 1448,
+  },
 };
 
-export const PROCESS_STEPS = [
+export const PROMISES = [
   {
-    title: "Free grazing",
-    hindi: "चराई",
-    body: "Our Gir cows graze outdoors and are milked by hand, after their calves have fed.",
+    title: "Purity",
+    hindi: "शुद्धता",
+    body: "100% pure, with no preservatives and nothing added. Just what the label says.",
   },
   {
-    title: "Curd set overnight",
-    hindi: "दही जमाना",
-    body: "Whole milk is boiled, cooled and set into curd in clay pots overnight.",
+    title: "Farm fresh",
+    hindi: "ताज़गी",
+    body: "Made fresh in small quantities, so what reaches you hasn't been sitting on a shelf.",
   },
   {
-    title: "Hand churned",
-    hindi: "बिलोना",
-    body: "The curd is churned both ways with a wooden bilona to separate the makhan.",
+    title: "Quality",
+    hindi: "गुणवत्ता",
+    body: "Rich, aromatic and grainy, the way ghee from home tastes. [Add how you make it.]",
   },
   {
-    title: "Slow-heated",
-    hindi: "धीमी आँच",
-    body: "Makhan is simmered over a low wood fire until it turns golden and grainy.",
+    title: "Trust",
+    hindi: "विश्वास",
+    body: "Every order is confirmed personally on WhatsApp before it leaves us. Pay on delivery.",
   },
 ];
 
 export const STORY = {
-  eyebrow: "Our gaushala",
-  title: ["A small herd,", "looked after properly."],
-  body: "Our cows live at [farm name], [village], [district]. They graze outdoors, calves feed first, and we only take what's left. That's why our quantities are limited — and why we'd rather take your order in advance than keep stock on a shelf.",
-  quote: "[A line from the founder about why they started the dairy.]",
+  eyebrow: "Our story",
+  title: ["Dairy you can trust,", "since 2024."],
+  body: "Kisna began in 2024 with a simple idea: milk and milk products as pure as the ones we grew up with. [Add your family and farm story here: where the milk comes from and who makes it.] Because we make in small quantities, we'd rather take your order in advance than keep stock on a shelf.",
+  quote: "[A line from the founder about why they started Kisna.]",
   quoteBy: "[Founder name], founder",
-};
-
-export const COMPARISON = {
-  title: "What makes bilona ghee different",
-  ours: "Ksheera bilona",
-  theirs: "Typical commercial ghee",
-  rows: [
-    { label: "Starts from", ours: "Whole-milk curd", theirs: "Machine-separated cream" },
-    { label: "Churning", ours: "Hand-churned wooden bilona", theirs: "Industrial centrifuge" },
-    { label: "Heating", ours: "Low wood fire, small batch", theirs: "Steam boilers, bulk" },
-    { label: "Texture", ours: "Grainy (danedar), aromatic", theirs: "Smooth, mild" },
-    { label: "Packaging", ours: "Glass jar", theirs: "Plastic tub or pouch" },
-  ],
+  photo: {
+    src: "/images/buffalo-ghee-table.webp",
+    alt: "Kisna buffalo ghee in warm morning light, with a brass bowl of grainy ghee",
+    width: 512,
+    height: 512,
+  },
 };
 
 export const ORDERING_STEPS = [

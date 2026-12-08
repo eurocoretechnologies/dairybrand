@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { artFor, ProductArt } from "@/components/art/product-art";
 import { Hindi } from "@/components/ui";
-import { CATEGORIES } from "@/content/site";
+import { BRAND, CATEGORIES } from "@/content/site";
 import type { Product } from "@/lib/data/types";
 
 /** Product photos with thumbnails, or the illustration until photos exist. */
@@ -23,7 +23,7 @@ export function ProductGallery({ product }: { product: Product }) {
         )}
         <ProductArt
           kind={artFor(product)}
-          label="Ksheera"
+          label={BRAND.name}
           title={product.name}
           className="relative w-[52%]"
         />

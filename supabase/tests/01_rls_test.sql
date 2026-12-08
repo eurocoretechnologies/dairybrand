@@ -46,7 +46,7 @@ insert into public.orders (
   'Pune', 'Maharashtra', 'morning', 145000, 145000, now()
 );
 insert into public.order_items (order_id, product_name, variant_label, unit_price_paise, quantity, line_total_paise)
-select id, 'A2 Gir Cow Ghee', '500 ml', 145000, 1, 145000 from public.orders;
+select id, 'Cow Ghee', '500 ml', 145000, 1, 145000 from public.orders;
 reset role;
 
 select pg_temp.expect(
