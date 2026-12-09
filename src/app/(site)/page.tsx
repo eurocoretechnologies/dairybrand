@@ -1,11 +1,10 @@
 import { BannerSlideshow } from "@/components/home/banner-slideshow";
 import {
   CategoryStrip,
-  ComparisonSection,
   FaqSection,
   Hero,
   OrderingSteps,
-  ProcessSection,
+  PromiseSection,
   ReviewsSection,
   StorySection,
 } from "@/components/home/sections";
@@ -13,7 +12,7 @@ import { ShopGrid } from "@/components/home/shop-grid";
 import { JsonLd } from "@/components/json-ld";
 import { ProductCard } from "@/components/product/product-card";
 import { Container, Eyebrow, SectionHeading } from "@/components/ui";
-import { BRAND } from "@/content/site";
+import { BRAND, HERO } from "@/content/site";
 import { getLiveBanners, getPublishedReviews, summarizeReviews } from "@/lib/data/content";
 import { getProducts } from "@/lib/data/products";
 import { getPublicSettings } from "@/lib/data/settings";
@@ -39,7 +38,10 @@ export default async function HomePage() {
           ...(settings.contact.phone && { telephone: settings.contact.phone }),
         }}
       />
-      <Hero batch={settings.batch} />
+      <Hero
+        batch={settings.batch}
+        image={{ src: settings.heroImage ?? HERO.image.src, alt: HERO.image.alt }}
+      />
       <BannerSlideshow banners={banners} />
       <CategoryStrip />
 
@@ -75,9 +77,8 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <ProcessSection />
-      <StorySection />
-      <ComparisonSection />
+      <PromiseSection />
+      <StorySection image={HERO.image} />
       <ReviewsSection reviews={reviews} summary={summarizeReviews(reviews)} />
       <OrderingSteps />
       <FaqSection />

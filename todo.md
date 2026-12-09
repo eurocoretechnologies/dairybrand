@@ -46,7 +46,7 @@ Values in `[brackets]` on the site are placeholders until these are done.
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY`     | Supabase publishable / anon key                     |
 | `SUPABASE_SERVICE_ROLE_KEY`         | Supabase secret / service_role key (mark Sensitive) |
 | `NEXT_PUBLIC_SITE_URL`              | `https://yourdomain.in`                             |
-| `DEFAULT_PALETTE`                   | `peacock-brass`                                     |
+| `DEFAULT_PALETTE`                   | `kisna`                                             |
 | `NEXT_PUBLIC_ALLOW_PALETTE_PREVIEW` | `false` in Production, `true` in Preview            |
 | `REVALIDATE_SECRET`                 | first generated secret                              |
 | `IP_HASH_SALT`                      | second generated secret (mark Sensitive)            |
@@ -60,7 +60,9 @@ Values in `[brackets]` on the site are placeholders until these are done.
 
 Edit in Supabase → Table Editor unless noted.
 
-- [ ] Final brand name and logo (code: `src/content/site.ts`, `BRAND`)
+- [x] Brand name and logo: Kisna (done in code)
+- [ ] `settings` → `palette`: set to `"kisna"` (logo colours)
+- [ ] `settings` → `hero_image` (optional): a file name in Storage → `product-images` to replace the hero photo; empty = the bundled ghee photo
 - [ ] `settings` → `whatsapp_number` (digits only, e.g. `919812345678`)
 - [ ] `settings` → `owner_email` (receives new-order emails)
 - [ ] `settings` → `contact` (phone, email, address) and `fssai_licence`

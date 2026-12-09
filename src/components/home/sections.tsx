@@ -1,5 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ProductArt } from "@/components/art/product-art";
 import {
   ArrowRightIcon,
   BagIcon,
@@ -10,21 +10,14 @@ import {
   WhatsAppIcon,
 } from "@/components/icons";
 import { Container, Eyebrow, Hindi, SectionHeading, buttonStyles } from "@/components/ui";
-import {
-  BRAND,
-  CATEGORIES,
-  COMPARISON,
-  FAQS,
-  HERO,
-  ORDERING_STEPS,
-  PROCESS_STEPS,
-  STORY,
-} from "@/content/site";
+import { BRAND, CATEGORIES, FAQS, HERO, ORDERING_STEPS, PROMISES, STORY } from "@/content/site";
 import type { ReviewSummary } from "@/lib/data/content";
 import type { PublicSettings } from "@/lib/data/settings";
 import type { Review } from "@/lib/data/types";
 
-export function Hero({ batch }: { batch: PublicSettings["batch"] }) {
+export type HeroImage = { src: string; alt: string };
+
+export function Hero({ batch, image }: { batch: PublicSettings["batch"]; image: HeroImage }) {
   return (
     <section className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center gap-x-[clamp(32px,5vw,72px)] gap-y-12 px-4 pt-10 pb-12 sm:px-10 sm:pt-[clamp(40px,6vw,88px)] sm:pb-[clamp(48px,6vw,96px)]">
       <div className="min-w-0 flex-[1.2_1_460px]">
@@ -42,10 +35,10 @@ export function Hero({ batch }: { batch: PublicSettings["batch"] }) {
         </p>
         <div className="mt-9 flex flex-wrap gap-3">
           <Link href="/#shop" className={`${buttonStyles.primary} min-h-14 px-8`}>
-            Shop the harvest <ArrowRightIcon size={18} />
+            Shop now <ArrowRightIcon size={18} />
           </Link>
-          <Link href="/#process" className={`${buttonStyles.outline} min-h-14 px-8`}>
-            See how it&apos;s made
+          <Link href="/#promise" className={`${buttonStyles.outline} min-h-14 px-8`}>
+            Our promise
           </Link>
         </div>
         <ul className="mt-11 flex flex-wrap gap-x-7 gap-y-3.5 text-sm">
@@ -59,29 +52,27 @@ export function Hero({ batch }: { batch: PublicSettings["batch"] }) {
       </div>
 
       <div className="flex min-w-0 flex-[1_1_380px] justify-center">
-        <div className="relative flex aspect-[5/6] w-full max-w-[500px] items-end justify-center overflow-hidden rounded-[50%_50%_28px_28px/42%_42%_28px_28px] bg-primary">
-          <Hindi className="pointer-events-none absolute inset-x-0 top-[9%] text-center text-[clamp(7.5rem,16vw,13rem)] leading-none text-accent opacity-15">
-            शुद्ध
-          </Hindi>
+        <div className="relative aspect-[5/6] w-full max-w-[500px] overflow-hidden rounded-[50%_50%_28px_28px/42%_42%_28px_28px] bg-primary">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            priority
+            sizes="(min-width: 1024px) 500px, (min-width: 640px) 60vw, 92vw"
+            className="object-cover object-[50%_40%]"
+          />
           <div
             aria-hidden
-            className="absolute inset-[18px] rounded-[50%_50%_16px_16px/42%_42%_16px_16px] border border-accent/35"
-          />
-          <ProductArt
-            kind="ghee"
-            onDark
-            label={BRAND.name}
-            title="Glass jar of golden bilona ghee with a brass lid"
-            className="relative mb-[9%] w-[62%]"
+            className="absolute inset-[14px] rounded-[50%_50%_18px_18px/42%_42%_18px_18px] border border-on-primary/45"
           />
           {batch.number && (
-            <div className="absolute bottom-[7%] left-[7%] flex flex-col gap-1 rounded-[14px] bg-ground px-4 py-3.5 shadow-xl">
+            <div className="absolute bottom-[6%] left-[6%] flex flex-col gap-1 rounded-[14px] bg-ground px-4 py-3.5 shadow-xl">
               <span className="text-[11px] font-semibold tracking-[0.14em] text-muted uppercase">
                 This week&apos;s batch
               </span>
               <span className="font-display text-lg text-primary">
                 No. {batch.number}
-                {batch.churnedOn && ` · Churned ${formatShortDate(batch.churnedOn)}`}
+                {batch.churnedOn && ` · Made ${formatShortDate(batch.churnedOn)}`}
               </span>
             </div>
           )}
@@ -123,73 +114,77 @@ export function CategoryStrip() {
   );
 }
 
-export function ProcessSection() {
+export function PromiseSection() {
   return (
     <section
-      id="process"
-      aria-labelledby="process-heading"
+      id="promise"
+      aria-labelledby="promise-heading"
       className="scroll-mt-24 bg-primary text-on-primary"
     >
       <Container className="py-[clamp(64px,8vw,120px)]">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <Eyebrow className="text-accent">The bilona method</Eyebrow>
-            <SectionHeading id="process-heading" className="mt-3.5">
-              From pasture to
-              <br />
-              glass jar, by hand.
+            <Eyebrow className="text-accent">The Kisna promise</Eyebrow>
+            <SectionHeading id="promise-heading" className="mt-3.5">
+              <Hindi className="block text-[0.62em] text-accent">
+                {BRAND.values.map((v) => v.hindi).join(" · ")}
+              </Hindi>
+              Purity, quality, trust.
             </SectionHeading>
           </div>
           <p className="max-w-[420px] leading-relaxed opacity-85">
-            Most commercial ghee is made from cream skimmed by machine. Ours starts as whole-milk
-            curd — it takes far more milk and far more time, and you can taste the difference.
+            Three words on every Kisna jar, and the reason we make in small quantities and confirm
+            every order ourselves.
           </p>
         </div>
-        <ol className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-          {PROCESS_STEPS.map((step, i) => (
-            <li key={step.title} className="border-t border-on-primary/25 pt-7 pr-7 pb-2">
+        <ul className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+          {PROMISES.map((item, i) => (
+            <li key={item.title} className="border-t border-on-primary/25 pt-7 pr-7 pb-2">
               <div className="font-display text-[44px] leading-none text-accent">
                 {String(i + 1).padStart(2, "0")}
               </div>
-              <h3 className="mt-5 font-display text-[23px]">{step.title}</h3>
-              <Hindi className="mt-1 block text-[15px] opacity-75">{step.hindi}</Hindi>
-              <p className="mt-3.5 text-[15px] leading-relaxed opacity-85">{step.body}</p>
+              <h3 className="mt-5 font-display text-[23px]">{item.title}</h3>
+              <Hindi className="mt-1 block text-[15px] opacity-75">{item.hindi}</Hindi>
+              <p className="mt-3.5 text-[15px] leading-relaxed opacity-85">{item.body}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </Container>
     </section>
   );
 }
 
-/** Decorative panels standing in for farm photography until it is supplied. */
-function PhotoPanel({ className, glyph }: { className: string; glyph: string }) {
-  return (
-    <div
-      aria-hidden
-      className={`relative flex items-center justify-center overflow-hidden ${className}`}
-    >
-      <Hindi className="text-[clamp(4rem,9vw,7rem)] leading-none text-primary opacity-15">
-        {glyph}
-      </Hindi>
-    </div>
-  );
-}
-
-export function StorySection() {
+export function StorySection({ image }: { image: HeroImage }) {
   return (
     <section id="story" aria-labelledby="story-heading" className="scroll-mt-24">
       <Container className="flex flex-wrap items-center gap-[clamp(32px,5vw,80px)] py-[clamp(64px,8vw,120px)]">
         <div className="grid min-w-0 flex-[1_1_420px] grid-cols-2 gap-4">
-          <PhotoPanel
-            glyph="गौ"
-            className="row-span-2 min-h-[340px] rounded-[50%_50%_20px_20px/35%_35%_20px_20px] bg-surface sm:min-h-[460px]"
-          />
-          <PhotoPanel glyph="मथ" className="min-h-40 rounded-[20px] bg-line/60 sm:min-h-[222px]" />
-          <PhotoPanel
-            glyph="आँच"
-            className="min-h-40 rounded-[20px] bg-accent/30 sm:min-h-[222px]"
-          />
+          <div className="relative row-span-2 min-h-[340px] overflow-hidden rounded-[50%_50%_20px_20px/35%_35%_20px_20px] bg-surface sm:min-h-[460px]">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes="(min-width: 1024px) 280px, 46vw"
+              className="object-cover object-[50%_55%]"
+            />
+          </div>
+          <div className="relative min-h-40 overflow-hidden rounded-[20px] bg-surface sm:min-h-[222px]">
+            <Image
+              src={STORY.photo.src}
+              alt={STORY.photo.alt}
+              fill
+              sizes="(min-width: 1024px) 280px, 46vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="flex min-h-40 flex-col items-center justify-center gap-2 rounded-[20px] bg-accent/25 p-4 text-center sm:min-h-[222px]">
+            {BRAND.values.map((v) => (
+              <span key={v.english} className="font-display text-xl leading-tight text-primary">
+                <Hindi>{v.hindi}</Hindi>
+                <span className="block font-sans text-[13px] text-muted">{v.english}</span>
+              </span>
+            ))}
+          </div>
         </div>
         <div className="min-w-0 flex-[1_1_400px]">
           <Eyebrow className="text-muted">{STORY.eyebrow}</Eyebrow>
@@ -205,50 +200,6 @@ export function StorySection() {
           </blockquote>
         </div>
       </Container>
-    </section>
-  );
-}
-
-export function ComparisonSection() {
-  return (
-    <section aria-labelledby="compare-heading" className="border-y border-line bg-surface">
-      <div className="mx-auto max-w-[1040px] px-4 py-[clamp(64px,8vw,110px)] sm:px-10">
-        <h2
-          id="compare-heading"
-          className="text-center font-display text-[clamp(2rem,3.6vw,3rem)] leading-tight text-primary"
-        >
-          {COMPARISON.title}
-        </h2>
-        <div className="mt-11 overflow-x-auto rounded-[20px] border border-line bg-ground">
-          <table className="w-full min-w-[560px] border-collapse text-left">
-            <thead>
-              <tr>
-                <td className="p-5 sm:px-7" />
-                <th
-                  scope="col"
-                  className="bg-primary/5 p-5 font-display text-xl font-normal text-primary sm:px-7"
-                >
-                  {COMPARISON.ours}
-                </th>
-                <th scope="col" className="p-5 font-display text-xl font-normal text-muted sm:px-7">
-                  {COMPARISON.theirs}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {COMPARISON.rows.map((row) => (
-                <tr key={row.label} className="border-t border-line">
-                  <th scope="row" className="p-5 font-semibold sm:px-7">
-                    {row.label}
-                  </th>
-                  <td className="bg-primary/5 p-5 text-primary sm:px-7">{row.ours}</td>
-                  <td className="p-5 text-muted sm:px-7">{row.theirs}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
     </section>
   );
 }

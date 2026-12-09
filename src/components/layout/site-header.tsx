@@ -1,28 +1,35 @@
+import Image from "next/image";
 import Link from "next/link";
 import { CartButton } from "@/components/cart/cart-drawer";
-import { Hindi, buttonStyles } from "@/components/ui";
+import { buttonStyles } from "@/components/ui";
 import { BRAND, NAV_LINKS } from "@/content/site";
 import { MobileMenu } from "./mobile-menu";
 
+/** The Kisna logo (mark, name and tagline). Only on light backgrounds. */
+export function LogoImage({
+  className = "",
+  priority = false,
+}: {
+  className?: string;
+  priority?: boolean;
+}) {
+  const { src, width, height } = BRAND.logo.compact;
+  return (
+    <Image
+      src={src}
+      alt={`${BRAND.name} — ${BRAND.tagline}`}
+      width={width}
+      height={height}
+      priority={priority}
+      className={`h-auto ${className}`}
+    />
+  );
+}
+
 export function Logo() {
   return (
-    <Link
-      href="/"
-      className="flex items-center gap-3 text-primary"
-      aria-label={`${BRAND.name} home`}
-    >
-      <span
-        aria-hidden
-        className="flex size-11 items-center justify-center rounded-[50%_50%_6px_6px/50%_50%_6px_6px] bg-primary pt-1 text-xl text-accent"
-      >
-        <Hindi>{BRAND.monogram}</Hindi>
-      </span>
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-2xl">{BRAND.name}</span>
-        <span className="mt-1 hidden text-[10px] tracking-[0.22em] text-muted uppercase sm:block">
-          {BRAND.tagline}
-        </span>
-      </span>
+    <Link href="/" className="flex items-center" aria-label={`${BRAND.name} home`}>
+      <LogoImage priority className="w-[68px] sm:w-[96px]" />
     </Link>
   );
 }

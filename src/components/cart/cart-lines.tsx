@@ -16,7 +16,7 @@ export function QuantityStepper({
 }: {
   value: number;
   onChange: (next: number) => void;
-  /** Names the item, e.g. "A2 Gir Cow Ghee 500 ml". */
+  /** Names the item, e.g. "Buffalo Ghee 500 ml". */
   label: string;
   min?: number;
   size?: "md" | "lg";

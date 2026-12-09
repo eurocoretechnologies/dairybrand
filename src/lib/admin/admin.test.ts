@@ -118,7 +118,7 @@ describe("WhatsApp confirmation message", () => {
         { productName: "A2 Fresh Milk", variantLabel: "1 L glass", quantity: 2 },
       ],
     });
-    expect(text).toContain("Hi Priya, this is Ksheera. Thank you for your order KS-10428:");
+    expect(text).toContain("Hi Priya, this is Kisna. Thank you for your order KS-10428:");
     expect(text).toContain("• A2 Fresh Milk 1 L glass × 2");
     expect(text).toContain("Total: ₹1,670");
     expect(text).toContain("early morning (6:00 – 9:00 am)");

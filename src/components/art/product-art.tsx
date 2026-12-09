@@ -230,7 +230,7 @@ export function ProductArt({ kind, className, label, onDark = false, title }: Pr
             letterSpacing="1.2"
             fill="var(--brand-muted)"
           >
-            A2 BILONA GHEE
+            PURE GHEE
           </text>
         </>
       ) : (

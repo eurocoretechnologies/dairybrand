@@ -25,8 +25,8 @@ describe("palettes", () => {
     });
   }
 
-  it("uses Peacock & Brass by default", () => {
-    expect(DEFAULT_PALETTE).toBe("peacock-brass");
+  it("uses the Kisna palette by default", () => {
+    expect(DEFAULT_PALETTE).toBe("kisna");
   });
 
   it("falls back to the default for unknown keys", () => {
@@ -40,6 +40,6 @@ describe("palettes", () => {
     for (const key of PALETTE_KEYS) {
       expect(css).toContain(`:root[data-palette="${key}"]`);
     }
-    expect(css).toContain("--brand-primary:#0F4C4C;");
+    expect(css).toContain("--brand-primary:#17468F;");
   });
 });

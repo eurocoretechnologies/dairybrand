@@ -29,8 +29,8 @@ const NAMES = [
   ["Kabir Singh", "9922033010", "Kharadi", "411014"],
 ] as const;
 const ITEMS = [
-  { productName: "A2 Gir Cow Ghee", variantLabel: "500 ml", unitPricePaise: 145000 },
-  { productName: "A2 Fresh Milk", variantLabel: "1 L glass", unitPricePaise: 11000 },
+  { productName: "Buffalo Ghee", variantLabel: "500 ml", unitPricePaise: 85000 },
+  { productName: "Fresh Milk", variantLabel: "1 L", unitPricePaise: 11000 },
   { productName: "Malai Paneer", variantLabel: "200 g", unitPricePaise: 14000 },
   { productName: "Matka Dahi", variantLabel: "400 g", unitPricePaise: 9000 },
   { productName: "White Makhan", variantLabel: "200 g", unitPricePaise: 22000 },

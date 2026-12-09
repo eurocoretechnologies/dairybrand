@@ -1,19 +1,15 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { publicEnv } from "@/lib/env";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { Json, ProductCategory } from "@/types/database";
 import { CACHE_TAGS, PUBLIC_REVALIDATE_SECONDS } from "./cache-tags";
 import { DEMO_PRODUCTS, isDemoContentEnabled } from "./demo-content";
+import { imageUrl } from "./images";
 import type { Product, TitledText } from "./types";
 
-export const PRODUCT_IMAGE_BUCKET = "product-images";
-
-/** Public URL of a file in the product-images bucket. */
+/** Public URL of an image path from product_images (see imageUrl). */
 export function storageUrl(path: string): string {
-  const base = publicEnv.NEXT_PUBLIC_SUPABASE_URL ?? "";
-  const clean = path.replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/");
-  return `${base}/storage/v1/object/public/${PRODUCT_IMAGE_BUCKET}/${clean}`;
+  return imageUrl(path) ?? "";
 }
 
 export function toTitledText(value: Json): TitledText[] {
