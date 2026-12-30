@@ -6,6 +6,7 @@ import { LogoImage } from "./site-header";
 import { BRAND, CATEGORIES, POLICIES } from "@/content/site";
 import type { PublicSettings } from "@/lib/data/settings";
 import { whatsappLink } from "@/lib/whatsapp";
+import type { ProductCategory } from "@/types/database";
 
 async function currentYear() {
   "use cache";
@@ -13,8 +14,16 @@ async function currentYear() {
   return new Date().getFullYear();
 }
 
-export async function SiteFooter({ settings }: { settings: PublicSettings }) {
-  const { whatsappNumber, contact, fssaiLicence } = settings;
+export async function SiteFooter({
+  settings,
+  categories,
+}: {
+  settings: PublicSettings;
+  /** Categories that have at least one live product. */
+  categories: ProductCategory[];
+}) {
+  const { whatsappNumber, contact, fssaiLicence, legalName } = settings;
+  const shop = CATEGORIES.filter((c) => categories.includes(c.key));
   const year = await currentYear();
   return (
     <footer className="bg-primary text-on-primary">
@@ -25,7 +34,7 @@ export async function SiteFooter({ settings }: { settings: PublicSettings }) {
               <LogoImage className="w-[150px]" />
             </div>
             <p className="font-display text-[clamp(2rem,3.4vw,2.75rem)] leading-tight">
-              Hear when the next batch is churned.
+              Hear when the next batch is ready.
             </p>
             {whatsappNumber && (
               <a
@@ -44,7 +53,7 @@ export async function SiteFooter({ settings }: { settings: PublicSettings }) {
           </div>
           <div className="flex flex-wrap gap-14 text-[15px]">
             <FooterColumn title="Shop">
-              {CATEGORIES.map((c) => (
+              {(shop.length ? shop : CATEGORIES.slice(0, 1)).map((c) => (
                 <Link key={c.key} href="/#shop" className="hover:underline">
                   {c.label}
                 </Link>
@@ -74,9 +83,9 @@ export async function SiteFooter({ settings }: { settings: PublicSettings }) {
         </div>
         <div className="mt-16 flex flex-wrap justify-between gap-3 border-t border-on-primary/15 pt-6 text-[13px] text-on-primary/80">
           <span>
-            © {year} {BRAND.legalName}. All rights reserved.
+            © {year} {legalName ?? BRAND.name}. All rights reserved.
           </span>
-          <span>FSSAI Lic. No. {fssaiLicence ?? "[to be added]"}</span>
+          {fssaiLicence && <span>FSSAI Lic. No. {fssaiLicence}</span>}
         </div>
       </div>
     </footer>

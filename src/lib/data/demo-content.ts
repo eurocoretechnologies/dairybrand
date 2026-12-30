@@ -206,4 +206,7 @@ export const DEMO_SETTINGS: Omit<PublicSettings, "palette"> = {
   contact: { phone: null, email: null, address: null },
   fssaiLicence: null,
   heroImage: null,
+  legalName: null,
+  story: { body: null, quote: null, quoteBy: null },
+  delivery: { areas: null, timeline: null, charges: null },
 };

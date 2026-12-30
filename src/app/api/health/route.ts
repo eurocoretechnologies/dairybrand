@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { isDemoContentEnabled } from "@/lib/data/demo-content";
 import { isSupabaseConfigured, publicEnv, serverEnv } from "@/lib/env";
+import { toPublicSettings } from "@/lib/data/settings";
 import { createPublicClient } from "@/lib/supabase/public";
 
 type Check = { ok: boolean; detail: string };
@@ -79,12 +80,70 @@ export async function GET() {
         };
   }
 
+  // Launch readiness: content and business details visitors will see.
+  const launch: Record<string, Check> = {};
+  if (supabase) {
+    const settings = toPublicSettings(
+      (await supabase.from("settings").select("key, value")).data ?? [],
+      undefined,
+    );
+    const missing = [
+      !settings.whatsappNumber && "whatsapp_number",
+      !settings.fssaiLicence && "fssai_licence",
+      !settings.contact.phone && !settings.contact.email && "contact (phone or email)",
+      !settings.legalName && "legal_name",
+    ].filter(Boolean);
+    launch.businessDetails = {
+      ok: missing.length === 0,
+      detail: missing.length
+        ? `Set in Supabase → settings: ${missing.join(", ")}`
+        : "WhatsApp, FSSAI licence, contact and legal name are set",
+    };
+
+    const pincodes = await supabase.from("serviceable_pincodes").select("pincode, area");
+    const real = (pincodes.data ?? []).filter((p) => !/sample/i.test(p.area ?? ""));
+    launch.deliveryArea = {
+      ok: real.length > 0 && real.length === (pincodes.data ?? []).length,
+      detail:
+        real.length === 0
+          ? "No real delivery pincodes: add them to serviceable_pincodes"
+          : real.length < (pincodes.data ?? []).length
+            ? `${real.length} pincodes, plus sample ones to delete`
+            : `${real.length} delivery pincodes`,
+    };
+
+    const [products, banners, reviews] = await Promise.all([
+      supabase.from("products").select("name, short_desc, description"),
+      supabase.from("banners").select("title, body"),
+      supabase.from("reviews").select("customer_name, body"),
+    ]);
+    const leftovers = [
+      ...(products.data ?? [])
+        .filter((p) => /\[|A2|Gir/.test(`${p.name} ${p.short_desc ?? ""} ${p.description ?? ""}`))
+        .map((p) => `product "${p.name}"`),
+      ...(banners.data ?? [])
+        .filter((b) => /\[/.test(`${b.title} ${b.body ?? ""}`))
+        .map((b) => `banner "${b.title}"`),
+      ...(reviews.data ?? [])
+        .filter((r) => /\[|sample review/i.test(`${r.customer_name} ${r.body}`))
+        .map(() => "a sample review"),
+    ];
+    launch.sampleContent = {
+      ok: leftovers.length === 0,
+      detail: leftovers.length
+        ? `Still showing: ${[...new Set(leftovers)].join(", ")}. Run supabase/launch/clean-demo-content.sql`
+        : "No sample products, banners or reviews",
+    };
+  }
+
   const ok = Object.values(checks).every((c) => c.ok);
   return Response.json(
     {
       ok,
+      launchReady: ok && Object.values(launch).every((c) => c.ok),
       demoContent: !isSupabaseConfigured && isDemoContentEnabled(),
       checks,
+      launch,
       note: "Pages are cached for up to 5 minutes. After fixing something, redeploy or wait 5 minutes and reload twice.",
     },
     { status: ok ? 200 : 503, headers: { "Cache-Control": "no-store" } },

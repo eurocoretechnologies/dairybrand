@@ -18,6 +18,12 @@ export type PublicSettings = {
   fssaiLicence: string | null;
   /** Hero photo URL from the `hero_image` setting, or null for the default photo. */
   heroImage: string | null;
+  /** Registered business name, for the footer and policies. */
+  legalName: string | null;
+  /** Optional story text and founder quote for the home page. */
+  story: { body: string | null; quote: string | null; quoteBy: string | null };
+  /** Delivery facts used on product pages and the shipping policy. */
+  delivery: { areas: string | null; timeline: string | null; charges: string | null };
 };
 
 function asString(value: Json | undefined): string | null {
@@ -37,6 +43,8 @@ export function toPublicSettings(
   const batch = asObject(byKey.get("batch"));
   const contact = asObject(byKey.get("contact"));
   const whatsapp = asString(byKey.get("whatsapp_number"));
+  const story = asObject(byKey.get("story"));
+  const delivery = asObject(byKey.get("delivery"));
   return {
     palette: resolvePaletteKey(asString(byKey.get("palette")) ?? fallbackPalette),
     announcement: asString(byKey.get("announcement")),
@@ -52,6 +60,17 @@ export function toPublicSettings(
     },
     fssaiLicence: asString(byKey.get("fssai_licence")),
     heroImage: imageUrl(asString(byKey.get("hero_image"))),
+    legalName: asString(byKey.get("legal_name")),
+    story: {
+      body: asString(story.body),
+      quote: asString(story.quote),
+      quoteBy: asString(story.quote_by),
+    },
+    delivery: {
+      areas: asString(delivery.areas),
+      timeline: asString(delivery.timeline),
+      charges: asString(delivery.charges),
+    },
   };
 }
 

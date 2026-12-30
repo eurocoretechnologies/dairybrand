@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ContactPage() {
-  const { whatsappNumber, contact, fssaiLicence } = await getPublicSettings();
+  const { whatsappNumber, contact, fssaiLicence, legalName } = await getPublicSettings();
 
   const rows = [
     contact.phone && {
@@ -21,6 +21,7 @@ export default async function ContactPage() {
     },
     contact.email && { label: "Email", value: contact.email, href: `mailto:${contact.email}` },
     contact.address && { label: "Address", value: contact.address },
+    legalName && { label: "Business", value: legalName },
     fssaiLicence && { label: "FSSAI licence", value: fssaiLicence },
   ].filter((row): row is { label: string; value: string; href?: string } => Boolean(row));
 
@@ -60,9 +61,7 @@ export default async function ContactPage() {
             </div>
           ))}
         </dl>
-      ) : (
-        <p className="mt-12 text-muted">[Phone, email and address to be added.]</p>
-      )}
+      ) : null}
     </Container>
   );
 }
