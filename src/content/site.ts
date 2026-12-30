@@ -12,7 +12,6 @@ export const BRAND = {
   monogram: "कि",
   tagline: "Milk & milk products",
   taglineHi: "मिल्क & मिल्क प्रॉडक्ट्स",
-  legalName: "[Legal business name]",
   foundedYear: "2024",
   /** The brand values from the logo. */
   values: [
@@ -52,7 +51,7 @@ export const CATEGORIES: { key: ProductCategory; label: string; hindi: string }[
 export const HERO = {
   eyebrow: "Milk & milk products · Est. 2024",
   titleLines: ["Pure ghee.", "Honest dairy."],
-  body: "Pure buffalo ghee and fresh dairy from Kisna — farm fresh, with nothing added. Order online and we confirm every order personally on WhatsApp.",
+  body: "Pure buffalo ghee from Kisna — farm fresh, with nothing added. Order online and we confirm every order personally on WhatsApp.",
   trustPoints: ["100% pure", "Farm fresh", "No preservatives"],
   /** Default hero photo. Override with the `hero_image` setting. */
   image: {
@@ -77,7 +76,7 @@ export const PROMISES = [
   {
     title: "Quality",
     hindi: "गुणवत्ता",
-    body: "Rich, aromatic and grainy, the way ghee from home tastes. [Add how you make it.]",
+    body: "Rich, aromatic and grainy, the way ghee from home tastes.",
   },
   {
     title: "Trust",
@@ -89,9 +88,8 @@ export const PROMISES = [
 export const STORY = {
   eyebrow: "Our story",
   title: ["Dairy you can trust,", "since 2024."],
-  body: "Kisna began in 2024 with a simple idea: milk and milk products as pure as the ones we grew up with. [Add your family and farm story here: where the milk comes from and who makes it.] Because we make in small quantities, we'd rather take your order in advance than keep stock on a shelf.",
-  quote: "[A line from the founder about why they started Kisna.]",
-  quoteBy: "[Founder name], founder",
+  /** Default text. The `story` setting can replace it and add a founder quote. */
+  body: "Kisna began in 2024 with a simple idea: milk and milk products as pure as the ones we grew up with. Because we make in small quantities, we'd rather take your order in advance than keep stock on a shelf.",
   photo: {
     src: "/images/buffalo-ghee-table.webp",
     alt: "Kisna buffalo ghee in warm morning light, with a brass bowl of grainy ghee",
@@ -127,7 +125,7 @@ export const FAQS = [
   },
   {
     q: "Why is your ghee grainy?",
-    a: "Grainy, or danedar, texture is a sign of slow heating in small batches. It is completely normal and prized.",
+    a: "Pure ghee often sets with a grainy, or danedar, texture as it cools. It is completely natural and a sign of real ghee.",
   },
   {
     q: "Can I change or cancel an order?",
@@ -138,7 +136,7 @@ export const FAQS = [
 /** Shown in every product's details, after the product's own rows. */
 export const DELIVERY_DETAIL = {
   title: "Delivery & returns",
-  body: "We confirm every order on WhatsApp before dispatch, including the delivery date. [Delivery timelines and return policy to be added.]",
+  body: "We confirm every order on WhatsApp before dispatch, including the delivery date and any delivery charge. See our shipping and refund policies for details.",
 };
 
 export const POLICIES = {

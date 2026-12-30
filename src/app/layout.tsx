@@ -25,7 +25,7 @@ const tiroDeva = Tiro_Devanagari_Hindi({
 });
 
 const description =
-  "Pure buffalo ghee and fresh milk products from Kisna: 100% pure, farm fresh, no preservatives. Order online and we confirm on WhatsApp.";
+  "Pure buffalo ghee from Kisna: 100% pure, farm fresh, no preservatives. Order online and we confirm on WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicEnv.NEXT_PUBLIC_SITE_URL),
@@ -41,6 +41,10 @@ export const metadata: Metadata = {
     description,
   },
   twitter: { card: "summary_large_image" },
+  // Google Search Console "HTML tag" verification, if that method is used.
+  ...(process.env.GOOGLE_SITE_VERIFICATION && {
+    verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+  }),
 };
 
 export async function generateViewport(): Promise<Viewport> {

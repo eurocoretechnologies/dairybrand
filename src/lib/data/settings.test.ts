@@ -15,6 +15,9 @@ describe("toPublicSettings", () => {
         { key: "batch", value: { number: "014", churned_on: "2026-11-18" } },
         { key: "contact", value: { phone: "+91 98000 00000", email: "hi@example.com" } },
         { key: "fssai_licence", value: "12345678901234" },
+        { key: "legal_name", value: "Kisna Dairy LLP" },
+        { key: "story", value: { quote: "Pure, always.", quote_by: "Asha" } },
+        { key: "delivery", value: { areas: "Pune city", timeline: "  " } },
       ],
       undefined,
     );
@@ -26,6 +29,9 @@ describe("toPublicSettings", () => {
       contact: { phone: "+91 98000 00000", email: "hi@example.com", address: null },
       fssaiLicence: "12345678901234",
       heroImage: null,
+      legalName: "Kisna Dairy LLP",
+      story: { body: null, quote: "Pure, always.", quoteBy: "Asha" },
+      delivery: { areas: "Pune city", timeline: null, charges: null },
     });
   });
 

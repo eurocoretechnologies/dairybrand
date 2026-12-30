@@ -14,6 +14,7 @@ import { BRAND, CATEGORIES, FAQS, HERO, ORDERING_STEPS, PROMISES, STORY } from "
 import type { ReviewSummary } from "@/lib/data/content";
 import type { PublicSettings } from "@/lib/data/settings";
 import type { Review } from "@/lib/data/types";
+import type { ProductCategory } from "@/types/database";
 
 export type HeroImage = { src: string; alt: string };
 
@@ -93,11 +94,13 @@ function formatShortDate(iso: string): string {
       });
 }
 
-export function CategoryStrip() {
+export function CategoryStrip({ categories }: { categories: ProductCategory[] }) {
+  const live = CATEGORIES.filter((c) => categories.includes(c.key));
+  if (live.length < 2) return null;
   return (
     <div className="border-y border-line bg-surface">
       <Container className="flex flex-wrap justify-between gap-x-7 gap-y-3 py-5 font-display text-[clamp(1.125rem,1.8vw,1.5rem)] text-primary">
-        {CATEGORIES.map((c, i) => (
+        {live.map((c, i) => (
           <span key={c.key} className="flex items-center gap-7">
             {i > 0 && (
               <span aria-hidden className="text-metal">
@@ -154,7 +157,13 @@ export function PromiseSection() {
   );
 }
 
-export function StorySection({ image }: { image: HeroImage }) {
+export function StorySection({
+  image,
+  story,
+}: {
+  image: HeroImage;
+  story: PublicSettings["story"];
+}) {
   return (
     <section id="story" aria-labelledby="story-heading" className="scroll-mt-24">
       <Container className="flex flex-wrap items-center gap-[clamp(32px,5vw,80px)] py-[clamp(64px,8vw,120px)]">
@@ -193,11 +202,17 @@ export function StorySection({ image }: { image: HeroImage }) {
             <br />
             {STORY.title[1]}
           </SectionHeading>
-          <p className="mt-6 text-[17px] leading-relaxed">{STORY.body}</p>
-          <blockquote className="mt-8 border-t border-line pt-6">
-            <p className="font-display text-[22px] leading-snug text-primary">“{STORY.quote}”</p>
-            <footer className="mt-3.5 text-sm text-muted">— {STORY.quoteBy}</footer>
-          </blockquote>
+          <p className="mt-6 text-[17px] leading-relaxed whitespace-pre-line">
+            {story.body ?? STORY.body}
+          </p>
+          {story.quote && (
+            <blockquote className="mt-8 border-t border-line pt-6">
+              <p className="font-display text-[22px] leading-snug text-primary">“{story.quote}”</p>
+              {story.quoteBy && (
+                <footer className="mt-3.5 text-sm text-muted">— {story.quoteBy}</footer>
+              )}
+            </blockquote>
+          )}
         </div>
       </Container>
     </section>

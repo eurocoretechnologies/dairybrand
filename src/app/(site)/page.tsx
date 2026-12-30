@@ -43,7 +43,7 @@ export default async function HomePage() {
         image={{ src: settings.heroImage ?? HERO.image.src, alt: HERO.image.alt }}
       />
       <BannerSlideshow banners={banners} />
-      <CategoryStrip />
+      <CategoryStrip categories={[...new Set(products.map((p) => p.category))]} />
 
       <section id="shop" aria-labelledby="shop-heading" className="scroll-mt-24">
         <Container className="py-[clamp(64px,8vw,120px)]">
@@ -51,14 +51,14 @@ export default async function HomePage() {
             <div>
               <Eyebrow className="text-muted">From our dairy</Eyebrow>
               <SectionHeading id="shop-heading" className="mt-3.5 text-primary">
-                Made this week,
+                Pure ghee,
                 <br />
-                at your door next.
+                at your door.
               </SectionHeading>
             </div>
             <p className="max-w-[380px] leading-relaxed">
-              Everything is made to order in small quantities. Add what you like — we&apos;ll
-              confirm availability and delivery with you.
+              We make in small quantities. Add what you like — we&apos;ll confirm availability and
+              delivery with you.
             </p>
           </div>
           {products.length > 0 ? (
@@ -78,7 +78,7 @@ export default async function HomePage() {
       </section>
 
       <PromiseSection />
-      <StorySection image={HERO.image} />
+      <StorySection image={HERO.image} story={settings.story} />
       <ReviewsSection reviews={reviews} summary={summarizeReviews(reviews)} />
       <OrderingSteps />
       <FaqSection />

@@ -97,3 +97,13 @@ Edit in Supabase → Table Editor unless noted.
 - [ ] Keep `/admin` open in a tab and place another test order: it should appear with a chime
 - [ ] Confirm, mark paid and cancel a test order from the dashboard; export a CSV
 - [ ] Open a product link on WhatsApp to check the share preview
+
+## 9. Going live
+
+- [ ] Supabase SQL Editor: run `supabase/launch/1-clean-demo-content.sql` (keeps only Buffalo Ghee; removes sample banners, reviews, pincodes)
+- [ ] Edit every «…» value in `supabase/launch/2-business-details.sql`, then run it (WhatsApp, owner email, legal name, FSSAI, contact, delivery, sizes and prices, pincodes)
+- [ ] Read the four policy pages on the live site and approve or change the wording (`src/content/policies.ts`)
+- [ ] Delete test orders before launch (SQL Editor): `delete from public.orders; alter sequence public.order_reference_seq restart with 10001;`
+- [ ] Vercel: `NEXT_PUBLIC_ALLOW_PALETTE_PREVIEW=false` for Production; `DEMO_CONTENT` not set
+- [ ] `https://DOMAIN/api/health`: `"ok": true` and `"launchReady": true`
+- [ ] Google Search Console: add the domain, verify, submit `https://DOMAIN/sitemap.xml`
